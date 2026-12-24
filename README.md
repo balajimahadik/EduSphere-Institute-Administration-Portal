@@ -4,7 +4,7 @@ EduSphere is a responsive web application designed to simplify student administr
 
 ## Live Demo
 
-- **Live Application:** [Visit EduSphere](YOUR_NETLIFY_URL)
+- **Live Application:** [Visit EduSphere](https://edusphere-portal.netlify.app/)
 - **GitHub Repository:** [Source Code](https://github.com/balajimahadik/EduSphere-Institute-Administration-Portal)
 
 ## Demo Credentials
