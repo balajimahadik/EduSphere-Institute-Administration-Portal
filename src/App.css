@@ -1,0 +1,591 @@
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   LIGHT MODE
+======================================== */
+
+:root {
+  --portal-bg: #8b6a6a;
+  --portal-surface: #ffffff;
+  --portal-text: #212529;
+  --portal-muted: #6c757d;
+  --portal-border: #dee2e6;
+  --portal-input: #ffffff;
+  --portal-sidebar: #424245;
+  --portal-navbar: #262626;
+  --portal-accent: #eab308;
+  --portal-auth-bg: #f1f5f9;
+  --portal-hover: #f1f5f9;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --portal-bg: #18181b;
+  --portal-surface: #27272a;
+  --portal-text: #f4f4f5;
+  --portal-muted: #a1a1aa;
+  --portal-border: #3f3f46;
+  --portal-input: #3f3f46;
+  --portal-sidebar: #202024;
+  --portal-navbar: #18181b;
+  --portal-auth-bg: #18181b;
+  --portal-hover: #3f3f46;
+}
+
+/* ========================================
+   GLOBAL WEBSITE
+======================================== */
+
+body {
+  background-color: var(--portal-bg);
+  color: var(--portal-text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.portal-page {
+  min-height: 100%;
+  background-color: var(--portal-bg);
+  color: var(--portal-text);
+}
+
+/* ========================================
+   SIGN IN AND SIGN UP
+======================================== */
+
+.signin-container,
+.signup-container {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--portal-auth-bg);
+  padding: 20px 15px;
+  box-sizing: border-box;
+}
+
+.signin-form,
+.signup-form {
+  width: 380px;
+  max-width: 100%;
+  height: auto;
+  padding: 24px 28px;
+  margin: auto;
+  background: var(--portal-surface);
+  color: var(--portal-text);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Project Name */
+
+.signin-form h1,
+.signup-form h1 {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 5px;
+  color: var(--portal-accent);
+}
+
+/* Sign In / Sign Up Heading */
+
+.signin-form h4,
+.signup-form h4 {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 8px;
+  color: var(--portal-text);
+}
+
+/* Description */
+
+.signin-form p,
+.signup-form p {
+  font-size: 14px;
+  text-align: center;
+  margin: 10px 0 15px;
+  color: var(--portal-text);
+}
+
+/* Labels */
+
+.signin-form label,
+.signup-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--portal-text);
+}
+
+/* Input Fields */
+
+.signin-form input,
+.signup-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  border: 1px solid var(--portal-border);
+  border-radius: 6px;
+  background-color: var(--portal-input);
+  color: var(--portal-text);
+  box-sizing: border-box;
+}
+
+.signin-form input::placeholder,
+.signup-form input::placeholder {
+  color: var(--portal-muted);
+}
+
+.signin-form input:focus,
+.signup-form input:focus {
+  outline: none;
+  border-color: var(--portal-accent);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.12);
+}
+
+/* Submit Buttons */
+
+.signin-form button[type="submit"],
+.signup-form button[type="submit"] {
+  width: 100%;
+  padding: 11px;
+  background: #eab308;
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.signin-form button[type="submit"]:hover,
+.signup-form button[type="submit"]:hover {
+  background: #ca8a04;
+}
+
+/* Password Show / Hide Button */
+
+.signin-form button[type="button"],
+.signup-form button[type="button"] {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--portal-text);
+  cursor: pointer;
+}
+
+/* Sign In / Sign Up Links */
+
+.signin-form a,
+.signup-form a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.signin-form a:hover,
+.signup-form a:hover {
+  text-decoration: underline;
+}
+
+[data-theme="dark"] .signin-form a,
+[data-theme="dark"] .signup-form a {
+  color: #60a5fa;
+}
+
+/* ========================================
+   NAVIGATION BAR
+======================================== */
+
+.navbar-custom {
+  background: var(--portal-navbar);
+  color: #f4f4f5;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 75px;
+  border-bottom: 0.5px solid #e69a30;
+}
+
+.navbar-brand-custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.navbar-brand-custom:hover {
+  color: white;
+}
+
+.navbar-logo {
+  width: 45px;
+  height: 45px;
+  background: #bd8b17;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.navbar-title h2 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.navbar-title span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e1a518;
+}
+
+.navbar-dashboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(199, 141, 53);
+  text-decoration: none;
+  padding: 10px 16px;
+  transition: 0.3s;
+}
+
+.navbar-dashboard:hover {
+  background: #334155;
+  color: #60a5fa;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+  background-color: var(--portal-sidebar);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .sidebar {
+  background-color: var(--portal-sidebar) !important;
+}
+
+/* ========================================
+   BOOTSTRAP CARDS
+======================================== */
+
+[data-theme="dark"] .card {
+  background-color: var(--portal-surface) !important;
+  color: var(--portal-text) !important;
+  border-color: var(--portal-border) !important;
+}
+
+/* ========================================
+   TABLES
+======================================== */
+
+[data-theme="dark"] .table {
+  --bs-table-bg: var(--portal-surface);
+  --bs-table-color: var(--portal-text);
+  --bs-table-border-color: var(--portal-border);
+
+  --bs-table-hover-bg: #3f3f46;
+  --bs-table-hover-color: #ffffff;
+
+  --bs-table-striped-bg: #303036;
+  --bs-table-striped-color: #ffffff;
+
+  color: var(--portal-text);
+}
+
+[data-theme="dark"] .table-light {
+  --bs-table-bg: #3f3f46;
+  --bs-table-color: #ffffff;
+  --bs-table-border-color: #52525b;
+}
+
+[data-theme="dark"] .table th {
+  background-color: #3f3f46 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .table td {
+  border-color: var(--portal-border);
+}
+
+/* ========================================
+   INPUTS AND SELECT BOXES
+======================================== */
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--portal-input) !important;
+  color: var(--portal-text) !important;
+  border-color: #52525b !important;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+  color: var(--portal-muted) !important;
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  border-color: var(--portal-accent) !important;
+
+  box-shadow:
+    0 0 0 0.2rem rgba(234, 179, 8, 0.15);
+}
+
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .form-control[readonly] {
+  background-color: #303036 !important;
+}
+
+[data-theme="dark"] option {
+  background-color: var(--portal-surface);
+  color: var(--portal-text);
+}
+
+/* ========================================
+   MODALS
+======================================== */
+
+[data-theme="dark"] .modal-content {
+  background-color: var(--portal-surface) !important;
+  color: var(--portal-text) !important;
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+  border-color: var(--portal-border);
+}
+
+/* ========================================
+   DROPDOWN MENU
+======================================== */
+
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--portal-surface);
+  border-color: var(--portal-border);
+}
+
+[data-theme="dark"] .dropdown-item {
+  color: var(--portal-text);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+  background-color: var(--portal-hover);
+  color: #ffffff;
+}
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+[data-theme="dark"] .page-link {
+  background-color: var(--portal-surface);
+  color: var(--portal-text);
+  border-color: var(--portal-border);
+}
+
+[data-theme="dark"] .page-link:hover {
+  background-color: var(--portal-hover);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+  background-color: var(--portal-accent);
+  border-color: var(--portal-accent);
+  color: #18181b;
+}
+
+[data-theme="dark"] .page-item.disabled .page-link {
+  background-color: #303036;
+  color: var(--portal-muted);
+}
+
+/* ========================================
+   TEXT COLORS
+======================================== */
+
+[data-theme="dark"] .text-muted {
+  color: var(--portal-muted) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--portal-text) !important;
+}
+
+/* Preserve Yellow Button and Card Text */
+
+[data-theme="dark"] .btn-warning,
+[data-theme="dark"] .btn-warning.text-dark,
+[data-theme="dark"] .bg-warning.text-dark {
+  color: #18181b !important;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+  color: #d4d4d8;
+  border-color: #71717a;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: #52525b;
+  color: #ffffff;
+}
+
+/* ========================================
+   BACKGROUNDS AND BORDERS
+======================================== */
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-light {
+  background-color: var(--portal-surface) !important;
+  color: var(--portal-text) !important;
+}
+
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom {
+  border-color: var(--portal-border) !important;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #18181b;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #52525b;
+  border-radius: 10px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+/* ========================================
+   SMOOTH THEME TRANSITION
+======================================== */
+
+body,
+.portal-page,
+.card,
+.navbar-custom,
+.sidebar,
+.signin-container,
+.signin-form,
+.signup-container,
+.signup-form,
+.form-control,
+.form-select,
+.modal-content {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   SMALL HEIGHT SCREEN RESPONSIVE
+======================================== */
+
+@media (max-height: 800px) {
+
+  .signin-container,
+  .signup-container {
+    align-items: flex-start;
+    padding: 20px 15px;
+  }
+
+  .signin-form,
+  .signup-form {
+    margin: 0 auto;
+    padding: 20px 25px;
+  }
+
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  .navbar-custom {
+    padding: 12px 15px;
+  }
+
+  .navbar-title h2 {
+    font-size: 16px;
+  }
+
+  .navbar-dashboard span {
+    display: none;
+  }
+
+  .signin-form,
+  .signup-form {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .signin-container,
+  .signup-container {
+    padding: 12px;
+  }
+
+  .signin-form,
+  .signup-form {
+    padding: 16px;
+  }
+
+  .signin-form h1,
+  .signup-form h1 {
+    font-size: 24px;
+  }
+
+}
